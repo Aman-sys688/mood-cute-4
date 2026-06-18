@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>hey bestie 🌸</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fce4ec, #f3e5f5, #e8eaf6);
+      font-family: 'Segoe UI', sans-serif;
+      padding: 20px;
+    }
+
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    @keyframes fadeSlideIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes sparkle { 0%,100%{opacity:0;transform:scale(0) rotate(0deg)} 50%{opacity:1;transform:scale(1) rotate(20deg)} }
+    @keyframes shimmer { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+    .card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 32px;
+      padding: 44px 36px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(240, 98, 146, 0.25);
+      box-shadow: 0 20px 60px rgba(233, 30, 99, 0.12);
+    }
+
+    .sparkle-row {
+      font-size: 14px;
+      color: #f06292;
+      letter-spacing: 4px;
+      animation: shimmer 1.8s ease-in-out infinite;
+      margin-bottom: 12px;
+    }
+
+    .bear {
+      font-size: 80px;
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #ad1457;
+      margin: 14px 0 6px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: #c2185b;
+      opacity: 0.8;
+      margin-bottom: 28px;
+    }
+
+    .mood-bar-label {
+      font-size: 12px;
+      color: #c2185b;
+      margin-bottom: 8px;
+      text-align: left;
+      padding-left: 2px;
+    }
+
+    .mood-bar {
+      background: #fce4ec;
+      border-radius: 50px;
+      height: 10px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .mood-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f48fb1, #e91e63, #f06292);
+      border-radius: 50px;
+      width: 20%;
+      transition: width 1.2s cubic-bezier(.34,1.56,.64,1);
+    }
+
+    .message-box {
+      background: #fff0f6;
+      border-radius: 20px;
+      padding: 22px 20px;
+      margin-bottom: 24px;
+      border: 1px solid #f8bbd0;
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .message-text {
+      font-size: 16px;
+      color: #880e4f;
+      line-height: 1.7;
+      font-style: italic;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #f06292, #e91e63);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 26px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+      font-family: inherit;
+      box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+    }
+
+    .btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn.outline {
+      background: transparent;
+      border: 2px solid #f06292;
+      color: #e91e63;
+      box-shadow: none;
+    }
+
+    .btn.outline:hover { background: #fce4ec; }
+
+    .hearts-container {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      animation: sparkle 2s ease-in-out forwards;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="hearts-container" id="hearts"></div>
+    <div class="sparkle-row">✦ ✦ ✦</div>
+    <div class="bear" id="bear">🧸</div>
+    <div class="title" id="main-title">hey bestie 🌸</div>
+    <div class="subtitle" id="sub-title">i heard your mood is a lil off today...</div>
+
+    <div class="mood-bar-label">mood meter — let's fix that 💕</div>
+    <div class="mood-bar">
+      <div class="mood-fill" id="mood-fill"></div>
+    </div>
+
+    <div class="message-box">
+      <div class="message-text" id="msg-text">
+        you are literally the most amazing person ever and whatever is going on right now? it's temporary. 🌷
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" onclick="nextMessage()">another one 💌</button>
+      <button class="btn outline" onclick="sendHugs()">send virtual hug 🤗</button>
+    </div>
+  </div>
+
+  <script>
+    const messages = [
+      "you are literally the most amazing person ever and whatever is going on right now? it's temporary. 🌷",
+      "bad days don't last forever, but best friends do 🫶 i'm always in your corner.",
+      "reminder: you've survived 100% of your bad days so far. that's a perfect score bestie 🏆",
+      "the world is genuinely a better place because you exist in it. not kidding at all. 💫",
+      "you deserve all the soft things — cozy blankets, warm drinks, and zero worries. 🧋",
+      "whatever made your day hard today doesn't define you. you're still the girl, always 👑",
+      "sending you the biggest virtual hug right now. squeeze. 🫂",
+      "okay but can we just acknowledge how strong you actually are?? lowkey iconic. 🌟",
+      "your smile is someone's favourite thing — don't forget that 🌸",
+      "tomorrow is a fresh page. and you're the author. you've got this 💗",
+      "even on your worst days you're someone's favourite person. that someone is me btw 😌",
+    ];
+
+    const bears = ["🧸", "🐻", "🐼", "🐨", "🩷"];
+    let msgIndex = 0;
+    let moodLevel = 20;
+
+    function nextMessage() {
+      msgIndex = (msgIndex + 1) % messages.length;
+      moodLevel = Math.min(100, moodLevel + Math.floor(Math.random() * 20) + 10);
+
+      const msgEl = document.getElementById('msg-text');
+      msgEl.style.opacity = '0';
+      msgEl.style.transform = 'translateY(8px)';
+
+      setTimeout(() => {
+        msgEl.textContent = messages[msgIndex];
+        msgEl.style.opacity = '1';
+        msgEl.style.transform = 'translateY(0)';
+      }, 250);
+
+      document.getElementById('mood-fill').style.width = moodLevel + '%';
+
+      if (moodLevel >= 80) {
+        document.getElementById('main-title').textContent = 'mood = restored 🌈';
+        document.getElementById('sub-title').textContent = 'look at you glowing bestie ✨';
+        document.getElementById('bear').textContent = bears[Math.floor(Math.random() * bears.length)];
+      }
+
+      spawnHearts();
+    }
+
+    function sendHugs() {
+      const bear = document.getElementById('bear');
+      bear.style.animation = 'none';
+      bear.style.transform = 'scale(1.5)';
+      bear.style.transition = 'transform 0.3s ease';
+      setTimeout(() => {
+        bear.style.transform = 'scale(1)';
+        setTimeout(() => {
+          bear.style.transition = '';
+          bear.style.animation = 'float 3s ease-in-out infinite';
+        }, 300);
+      }, 300);
+
+      spawnHearts(14);
+      moodLevel = Math.min(100, moodLevel + 15);
+      document.getElementById('mood-fill').style.width = moodLevel + '%';
+    }
+
+    function spawnHearts(count = 7) {
+      const container = document.getElementById('hearts');
+      const emojis = ['💕','💖','🌸','✨','💗','🩷','🫶','🌷','⭐'];
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const h = document.createElement('div');
+          h.className = 'heart';
+          h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          h.style.left = Math.random() * 88 + '%';
+          h.style.top = Math.random() * 80 + '%';
+          h.style.animationDelay = (Math.random() * 0.3) + 's';
+          h.style.fontSize = (16 + Math.random() * 14) + 'px';
+          container.appendChild(h);
+          setTimeout(() => h.remove(), 2200);
+        }, i * 80);
+      }
+    }
+
+    setTimeout(() => {
+      document.getElementById('mood-fill').style.width = '20%';
+      spawnHearts(5);
+    }, 400);
+  </script>
+
+</body>
+</html>
